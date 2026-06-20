@@ -94,5 +94,24 @@ export const projects = [
     impact: "Identified top-spending customer segments, underperforming delivery regions, and seasonal peaks for targeted campaign timing.",
     github: "https://github.com/bsp2569",
     liveDemo: "#"
+  },
+  {
+    id: "bumble-analysis",
+    title: "Bumble Dating App – User Behavior & Engagement Analysis",
+    techStack: ["Python", "Pandas", "SQL", "EDA", "Statistical Analysis", "Matplotlib", "Seaborn"],
+    description: "Exploratory data analysis of Bumble dating app user behavior — uncovering engagement patterns, match rates, activity trends, and platform usage insights.",
+    highlights: [
+      "Analyzed user activity, swipe behavior, match rates, and session patterns",
+      "Identified peak engagement windows, drop-off points, and retention signals",
+      "Produced visual insight reports on user demographics and platform trends"
+    ],
+    problem: "Understanding how users engage with a dating platform requires analysis of behavioral signals across swiping, matching, messaging, and session frequency.",
+    dataset: "Bumble user activity dataset with demographic attributes, swipe events, match outcomes, messaging behavior, and session timestamps.",
+    kpis: ["Match Rate", "Swipe-to-Match Ratio", "Session Duration", "Daily Active Users", "Retention Rate", "Engagement Score"],
+    featureEngineering: "Session-level aggregations, time-of-day and day-of-week behavioral features, user activity windows, and engagement frequency metrics.",
+    approach: "End-to-end EDA with descriptive statistics, distribution analysis, correlation mapping, and behavioral segmentation using Python and Pandas.",
+    impact: "Surfaced actionable engagement patterns to inform product and retention decisions, with visualized findings across user cohorts and activity windows.",
+    github: "https://github.com/bsp2569/Bumble_Analysis",
+    liveDemo: "#"
   }
 ];
