@@ -13,7 +13,7 @@ export const experiences = [
   {
     role: "Data Analyst",
     company: "ApniBus",
-    period: "Apr 2026 – May 2026",
+    period: "Apr 2026 – Jun 2026",
     bullets: [
       "Built transport analytics pipelines using Python, Pandas, and PostgreSQL.",
       "Cleaned route, stop, trip, and polyline datasets.",
