@@ -1,0 +1,23 @@
+Databases & Business Intelligence  
+SQL, PostgreSQL, MySQL, SQL Server basics, Power BI, Tableau, Metabase, Excel, Pivot Tables, Power Query, Dashboard Design, Data Visualization, Business Metrics Tracking
+
+Data Analytics & Reporting  
+KPI Reporting, Data Validation, Data Cleansing, Dashboard Automation, Business Insights, Stakeholder Reporting, Exploratory Data Analysis, Trend Analysis, Performance Monitoring, Report Automation, Ad-hoc Analysis, Root Cause Analysis, Sales Analysis, Customer Behavior Analysis, Operational Reporting, Data Storytelling
+
+Data Engineering  
+ETL Pipelines, Data Quality Checks, Data Transformation, Query Optimization, Data Cleaning Pipelines, Data Integration, Data Preprocessing, Batch Data Processing, Data Reconciliation, Structured Data Processing, Automated Reporting Workflows
+
+Machine Learning  
+Scikit-learn, XGBoost, Random Forest, Regression, Classification, K-Means Clustering, Customer Segmentation, Feature Engineering, Model Evaluation, Predictive Analytics, Supervised Learning, Unsupervised Learning, Train-Test Split, Cross Validation, Confusion Matrix, Accuracy, Precision, Recall, F1 Score
+
+Software Development  
+Python, JavaScript, React.js, Node.js, Express.js, FastAPI basics, REST APIs, Git, GitHub, HTML, CSS, Tailwind CSS, Bootstrap, API Integration, Responsive Web Design, Component-Based Development, State Management basics, Debugging
+
+Backend & Full-Stack Development  
+REST API Development, CRUD Operations, Server-Side Logic, Database Integration, Routing, Middleware basics, Error Handling, Request Validation, JSON Handling, Environment Variables, Streamlit Apps, Flask basics
+
+Computer Science Fundamentals  
+Data Structures, Algorithms, Object-Oriented Programming, Problem Solving, Time Complexity, Space Complexity, Arrays, Strings, Hash Maps, Stacks, Queues, Recursion, Sorting, Searching
+
+Tools & Platforms  
+VS Code, GitHub, Postman, Jupyter Notebook, Google Colab, Streamlit, Replit, Vercel, Render, npm, pip, Virtual Environments, Terminal
