@@ -62,10 +62,23 @@ export default function Projects() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const wheelLock = useRef(false);
   const total = projects.length;
 
   const next = useCallback(() => setActive(i => (i + 1) % total), [total]);
   const prev = useCallback(() => setActive(i => (i - 1 + total) % total), [total]);
+
+  const handleWheel = useCallback((e: React.WheelEvent) => {
+    // Use horizontal delta primarily (two-finger left/right swipe),
+    // fall back to vertical delta when there's no horizontal movement.
+    const delta = Math.abs(e.deltaX) >= Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(delta) < 15) return; // ignore tiny jitter
+    if (wheelLock.current) return;
+    wheelLock.current = true;
+    if (delta > 0) next(); else prev();
+    // Unlock after transition completes (~800 ms)
+    setTimeout(() => { wheelLock.current = false; }, 800);
+  }, [next, prev]);
 
   useEffect(() => {
     if (paused) return;
@@ -96,6 +109,7 @@ export default function Projects() {
           style={{ height: CARD_H + 80 }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
+          onWheel={handleWheel}
         >
           {/* Perspective container */}
           <div
