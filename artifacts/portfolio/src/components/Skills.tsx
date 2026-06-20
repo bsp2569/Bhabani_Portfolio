@@ -12,7 +12,7 @@ export default function Skills() {
           className="mb-16"
         >
           <h2 className="text-3xl font-bold font-mono text-white mb-2">
-            <span className="text-primary">02.</span> Core Competencies
+            <span className="text-primary">02.</span> Skills
           </h2>
           <div className="w-full h-[1px] bg-white/10 mt-4 relative">
             <div className="absolute left-0 top-0 h-full w-24 bg-primary" />
