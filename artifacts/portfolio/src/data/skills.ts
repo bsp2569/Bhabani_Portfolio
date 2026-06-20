@@ -10,6 +10,23 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
+    category: "Core Competencies",
+    skills: [
+      { name: "Data Analysis", docs: "https://en.wikipedia.org/wiki/Data_analysis" },
+      { name: "Statistical Modeling", docs: "https://en.wikipedia.org/wiki/Statistical_model" },
+      { name: "Business Intelligence", docs: "https://en.wikipedia.org/wiki/Business_intelligence" },
+      { name: "Data Visualization", docs: "https://en.wikipedia.org/wiki/Data_visualization" },
+      { name: "Machine Learning", docs: "https://en.wikipedia.org/wiki/Machine_learning" },
+      { name: "GenAI / LLMs", docs: "https://en.wikipedia.org/wiki/Large_language_model" },
+      { name: "A/B Testing", docs: "https://en.wikipedia.org/wiki/A/B_testing" },
+      { name: "Data Storytelling", docs: "https://en.wikipedia.org/wiki/Data_storytelling" },
+      { name: "KPI Design", docs: "https://en.wikipedia.org/wiki/Performance_indicator" },
+      { name: "Dashboard Design", docs: "https://en.wikipedia.org/wiki/Dashboard_(business)" },
+      { name: "ETL & Data Engineering", docs: "https://en.wikipedia.org/wiki/Extract,_transform,_load" },
+      { name: "Problem Framing", docs: "https://en.wikipedia.org/wiki/Problem_solving" }
+    ]
+  },
+  {
     category: "Programming & Analytics",
     skills: [
       { name: "Python", docs: "https://docs.python.org/3/" },
