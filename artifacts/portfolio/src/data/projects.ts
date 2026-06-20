@@ -15,8 +15,8 @@ export const projects = [
     featureEngineering: "Computed campaign-level KPIs, funnel stage metrics, cost efficiency ratios, and customer quality scores from raw event logs.",
     approach: "K-Means clustering for campaign segmentation, Random Forest for conversion probability scoring, LangChain + FAISS RAG for natural language insight generation.",
     impact: "Enabled marketers to identify underperforming campaigns, reallocate budget to high-ROAS sources, and get AI-generated recommendations grounded in actual data.",
-    github: "#",
-    liveDemo: "#"
+    github: "https://github.com/bsp2569",
+    liveDemo: "https://customer-acquisitiongenai-grdwwebntefqxdyhvbldek.streamlit.app"
   },
   {
     id: "fraud-risk-scoring",
@@ -35,8 +35,8 @@ export const projects = [
     featureEngineering: "Transaction velocity windows, amount deviation z-scores, merchant risk scoring, device and IP change indicators, and behavioral pattern features.",
     approach: "Ensemble approach: Random Forest for supervised fraud probability scoring, Isolation Forest for unsupervised anomaly flagging. Combined scores into a unified risk band.",
     impact: "Reduced manual review time by surfacing top-risk transactions automatically, with explainable risk features for investigator context.",
-    github: "#",
-    liveDemo: "#"
+    github: "https://github.com/bsp2569",
+    liveDemo: "https://fraud-risk-scoring-pev9mcc2rx7yyzjfqbdj6p.streamlit.app"
   },
   {
     id: "route-profitability",
@@ -54,8 +54,8 @@ export const projects = [
     featureEngineering: "Time-series demand features (lags, rolling windows, seasonality), route-level aggregations, operator KPI rollups, ETA deviation calculations.",
     approach: "Random Forest regression for demand forecasting, classification for health score labeling, unsupervised clustering for route segmentation.",
     impact: "Identified top 20% profitable routes, flagged routes with structural demand issues, and surfaced expansion opportunity matrix for decision makers.",
-    github: "#",
-    liveDemo: "#"
+    github: "https://github.com/bsp2569",
+    liveDemo: "https://route-profitability-demand-forecasting-q4xvwrkdghfafmrhtkd4dy.streamlit.app"
   },
   {
     id: "customer-segmentation",
@@ -73,7 +73,7 @@ export const projects = [
     featureEngineering: "RFM-style features, income and geographic bands, engagement frequency metrics, and segment health indicators.",
     approach: "K-Means clustering on normalized behavioral features, cohort analysis for retention curves, statistical significance testing on segment differences.",
     impact: "Enabled targeted acquisition campaigns for high-LTV segments and reduced spend on low-quality acquisition channels.",
-    github: "#",
+    github: "https://github.com/bsp2569",
     liveDemo: "#"
   },
   {
@@ -92,7 +92,7 @@ export const projects = [
     featureEngineering: "RFM feature construction, geographic demand aggregation, payment method behavior encoding, seasonal decomposition on order timelines.",
     approach: "RFM-based customer segmentation, cohort-level retention analysis, category and regional revenue heatmaps, delivery SLA analysis.",
     impact: "Identified top-spending customer segments, underperforming delivery regions, and seasonal peaks for targeted campaign timing.",
-    github: "#",
+    github: "https://github.com/bsp2569",
     liveDemo: "#"
   }
 ];

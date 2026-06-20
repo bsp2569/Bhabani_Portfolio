@@ -73,14 +73,18 @@ export default function Hero() {
               Download Resume <Download className="w-4 h-4" />
             </a>
             <a 
-              href="#" 
+              href="https://github.com/bsp2569"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center justify-center w-12 h-12 bg-white/5 border border-white/10 text-white rounded-sm hover:bg-white/10 transition-colors"
               aria-label="GitHub"
             >
               <Github className="w-5 h-5" />
             </a>
             <a 
-              href="#" 
+              href="https://www.linkedin.com/in/bhabani-shankar-panigrahi-a2bb51226"
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center justify-center w-12 h-12 bg-white/5 border border-white/10 text-white rounded-sm hover:bg-white/10 transition-colors"
               aria-label="LinkedIn"
             >

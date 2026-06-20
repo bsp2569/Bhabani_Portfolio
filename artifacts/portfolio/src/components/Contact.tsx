@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, ArrowRight } from "lucide-react";
+import { Mail, ArrowRight, Github, Linkedin } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export default function Contact() {
@@ -69,8 +69,14 @@ export default function Contact() {
           </form>
 
           <div className="mt-8 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-6">
-            <a href="mailto:bhabanishankarpanigrahi997@gmail.com" className="flex items-center gap-2 text-white/60 hover:text-white transition-colors">
-              <Mail className="w-5 h-5" /> bhabanishankarpanigrahi997@gmail.com
+            <a href="mailto:bhabanishankarpanigrahi997@gmail.com" className="flex items-center gap-2 text-white/60 hover:text-white transition-colors text-sm">
+              <Mail className="w-4 h-4" /> bhabanishankarpanigrahi997@gmail.com
+            </a>
+            <a href="https://www.linkedin.com/in/bhabani-shankar-panigrahi-a2bb51226" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-white/60 hover:text-white transition-colors text-sm">
+              <Linkedin className="w-4 h-4" /> LinkedIn
+            </a>
+            <a href="https://github.com/bsp2569" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-white/60 hover:text-white transition-colors text-sm">
+              <Github className="w-4 h-4" /> GitHub
             </a>
           </div>
         </motion.div>
