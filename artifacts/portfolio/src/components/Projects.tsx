@@ -4,51 +4,58 @@ import { Link } from "wouter";
 import { projects } from "@/data/projects";
 import { ChevronLeft, ChevronRight, Github, ExternalLink, BookOpen, ArrowRight } from "lucide-react";
 
-const AUTO_INTERVAL = 4000;
+const AUTO_INTERVAL = 4500;
+const CARD_W = 300;
+const CARD_H = 340;
 
-function getCardStyle(offset: number): React.CSSProperties {
+// Positions each card on a 3D horizontal circular arc
+function getTransform(offset: number): {
+  transform: string;
+  opacity: number;
+  zIndex: number;
+  pointerEvents: "auto" | "none";
+} {
+  const sign = offset === 0 ? 0 : offset > 0 ? 1 : -1;
   const abs = Math.abs(offset);
 
   if (abs === 0) {
     return {
-      transform: "translateX(0px) translateZ(260px) rotateY(0deg) scale(1)",
+      transform: "translateX(0px) translateZ(380px) rotateY(0deg) scale(1)",
       opacity: 1,
-      zIndex: 10,
-      filter: "brightness(1)",
+      zIndex: 20,
+      pointerEvents: "auto",
     };
   }
   if (abs === 1) {
-    const dir = offset > 0 ? 1 : -1;
     return {
-      transform: `translateX(${dir * 290}px) translateZ(60px) rotateY(${dir * -38}deg) scale(0.82)`,
-      opacity: 0.72,
-      zIndex: 6,
-      filter: "brightness(0.7)",
+      transform: `translateX(${sign * 320}px) translateZ(100px) rotateY(${-sign * 50}deg) scale(0.82)`,
+      opacity: 0.78,
+      zIndex: 15,
+      pointerEvents: "auto",
     };
   }
   if (abs === 2) {
-    const dir = offset > 0 ? 1 : -1;
     return {
-      transform: `translateX(${dir * 490}px) translateZ(-180px) rotateY(${dir * -58}deg) scale(0.62)`,
-      opacity: 0.32,
-      zIndex: 3,
-      filter: "brightness(0.45)",
+      transform: `translateX(${sign * 560}px) translateZ(-220px) rotateY(${-sign * 75}deg) scale(0.6)`,
+      opacity: 0.28,
+      zIndex: 8,
+      pointerEvents: "none",
     };
   }
+  // hidden
   return {
-    transform: `translateX(${offset > 0 ? 600 : -600}px) translateZ(-300px) scale(0.45)`,
+    transform: `translateX(${sign * 700}px) translateZ(-400px) rotateY(${-sign * 90}deg) scale(0.4)`,
     opacity: 0,
     zIndex: 1,
-    filter: "brightness(0.2)",
     pointerEvents: "none",
   };
 }
 
-function getOffset(i: number, active: number, total: number) {
-  let offset = i - active;
-  if (offset > total / 2) offset -= total;
-  if (offset < -total / 2) offset += total;
-  return offset;
+function circularOffset(i: number, active: number, total: number) {
+  let d = i - active;
+  if (d > total / 2) d -= total;
+  if (d < -total / 2) d += total;
+  return d;
 }
 
 export default function Projects() {
@@ -65,8 +72,6 @@ export default function Projects() {
     timer.current = setInterval(next, AUTO_INTERVAL);
     return () => { if (timer.current) clearInterval(timer.current); };
   }, [next, paused]);
-
-  const project = projects[active];
 
   return (
     <section id="projects" className="py-24 bg-card/30 relative">
@@ -85,74 +90,81 @@ export default function Projects() {
           </div>
         </motion.div>
 
-        {/* 3D Carousel */}
+        {/* 3D stage */}
         <div
-          className="relative flex items-center justify-center"
-          style={{ height: 420 }}
+          className="relative"
+          style={{ height: CARD_H + 80 }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          {/* perspective wrapper */}
+          {/* Perspective container */}
           <div
             style={{
-              perspective: "1200px",
+              perspective: "900px",
               perspectiveOrigin: "50% 50%",
-              width: "100%",
-              height: "100%",
-              position: "relative",
+              position: "absolute",
+              inset: 0,
             }}
           >
+            {/* 3D world */}
             <div
               style={{
                 transformStyle: "preserve-3d",
                 position: "absolute",
                 inset: 0,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
               }}
             >
               {projects.map((p, i) => {
-                const offset = getOffset(i, active, total);
-                const style = getCardStyle(offset);
+                const offset = circularOffset(i, active, total);
+                const { transform, opacity, zIndex, pointerEvents } = getTransform(offset);
                 const isActive = offset === 0;
 
                 return (
                   <div
                     key={p.id}
-                    onClick={() => { if (!isActive) setActive(i); }}
+                    onClick={() => { if (!isActive && Math.abs(offset) === 1) setActive(i); }}
                     style={{
                       position: "absolute",
-                      width: 300,
-                      transition: "transform 0.7s cubic-bezier(0.4,0,0.2,1), opacity 0.7s ease, filter 0.7s ease",
+                      width: CARD_W,
+                      height: CARD_H,
+                      left: `calc(50% - ${CARD_W / 2}px)`,
+                      top: "50%",
+                      marginTop: -(CARD_H / 2),
+                      transform,
+                      opacity,
+                      zIndex,
+                      pointerEvents,
+                      transition: "transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.75s ease",
                       backfaceVisibility: "hidden",
-                      cursor: isActive ? "default" : "pointer",
-                      ...style,
+                      cursor: isActive ? "default" : Math.abs(offset) === 1 ? "pointer" : "default",
                     }}
                   >
-                    {/* Card */}
                     <div
-                      className={`rounded-xl border overflow-hidden flex flex-col bg-card transition-colors duration-300 ${
-                        isActive ? "border-primary/50" : "border-white/5"
+                      className={`w-full h-full rounded-xl border flex flex-col bg-card ${
+                        isActive
+                          ? "border-primary/60 shadow-[0_0_40px_rgba(0,245,255,0.15)]"
+                          : "border-white/8"
                       }`}
-                      style={{ height: 340 }}
                     >
-                      {/* Top bar sparkline */}
-                      <div className="flex items-end gap-[2px] px-5 pt-5 pb-0 h-10 opacity-60">
+                      {/* sparkline */}
+                      <div className="flex items-end gap-[2px] px-5 pt-5 h-10 shrink-0" style={{ opacity: isActive ? 0.7 : 0.3 }}>
                         {[...Array(14)].map((_, j) => (
                           <div
                             key={j}
-                            className="flex-1 rounded-t-sm bg-primary/50"
-                            style={{ height: `${25 + (j * 13 + i * 7) % 75}%` }}
+                            className="flex-1 rounded-t-sm bg-primary/60"
+                            style={{ height: `${20 + (j * 11 + i * 9) % 80}%` }}
                           />
                         ))}
                       </div>
 
-                      <div className="p-5 flex flex-col flex-grow">
-                        <h3 className={`font-bold text-base leading-snug mb-2 transition-colors ${isActive ? "text-primary" : "text-white"}`}>
+                      <div className="p-5 flex flex-col flex-grow overflow-hidden">
+                        <h3
+                          className="font-bold text-sm leading-snug mb-2 line-clamp-2"
+                          style={{ color: isActive ? "hsl(var(--primary))" : "rgba(255,255,255,0.9)" }}
+                        >
                           {p.title}
                         </h3>
-                        <p className="text-white/55 text-xs leading-relaxed mb-3 line-clamp-2">
+                        <p className="text-white/50 text-xs leading-relaxed mb-3 line-clamp-2">
                           {p.description}
                         </p>
                         <div className="flex flex-wrap gap-1 mb-3">
@@ -168,31 +180,48 @@ export default function Projects() {
                         <div className="flex items-center justify-between mt-auto border-t border-white/5 pt-3">
                           <div className="flex gap-3">
                             {p.github && p.github !== "#" && (
-                              <a href={p.github} target="_blank" rel="noopener noreferrer"
-                                className="text-white/40 hover:text-white transition-colors" onClick={e => e.stopPropagation()}>
+                              <a
+                                href={p.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-white/40 hover:text-white transition-colors"
+                                onClick={e => e.stopPropagation()}
+                              >
                                 <Github className="w-4 h-4" />
                               </a>
                             )}
                             {p.liveDemo && p.liveDemo !== "#" && (
-                              <a href={p.liveDemo} target="_blank" rel="noopener noreferrer"
-                                className="text-white/40 hover:text-white transition-colors" onClick={e => e.stopPropagation()}>
+                              <a
+                                href={p.liveDemo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-white/40 hover:text-white transition-colors"
+                                onClick={e => e.stopPropagation()}
+                              >
                                 <ExternalLink className="w-4 h-4" />
                               </a>
                             )}
                             {(p as any).nextleap && (
-                              <a href={(p as any).nextleap} target="_blank" rel="noopener noreferrer"
-                                className="text-white/40 hover:text-cyan-400 transition-colors" onClick={e => e.stopPropagation()}>
+                              <a
+                                href={(p as any).nextleap}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-white/40 hover:text-cyan-400 transition-colors"
+                                onClick={e => e.stopPropagation()}
+                              >
                                 <BookOpen className="w-4 h-4" />
                               </a>
                             )}
                           </div>
-                          <Link
-                            href={`/project/${p.id}`}
-                            className="flex items-center gap-1 text-[11px] font-medium text-primary hover:text-primary/70 transition-colors"
-                            onClick={e => e.stopPropagation()}
-                          >
-                            Case Study <ArrowRight className="w-3 h-3" />
-                          </Link>
+                          {isActive && (
+                            <Link
+                              href={`/project/${p.id}`}
+                              className="flex items-center gap-1 text-[11px] font-medium text-primary hover:text-primary/70 transition-colors"
+                              onClick={e => e.stopPropagation()}
+                            >
+                              Case Study <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -202,26 +231,26 @@ export default function Projects() {
             </div>
           </div>
 
-          {/* Arrows */}
+          {/* Arrow buttons — outside the 3D world so they don't get z-index crushed */}
           <button
             onClick={prev}
-            className="absolute left-0 z-20 w-10 h-10 rounded-full bg-card border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-primary/50 transition-all shadow-lg"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-card border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-primary/50 transition-all shadow-lg"
             aria-label="Previous"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={next}
-            className="absolute right-0 z-20 w-10 h-10 rounded-full bg-card border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-primary/50 transition-all shadow-lg"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-card border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-primary/50 transition-all shadow-lg"
             aria-label="Next"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Active project title + dots below */}
-        <div className="mt-6 text-center">
-          <p className="text-white/40 text-xs font-mono mb-4 tracking-widest uppercase">
+        {/* Counter + dots */}
+        <div className="mt-8 text-center">
+          <p className="text-white/30 text-xs font-mono mb-3 tracking-widest uppercase">
             {active + 1} / {total}
           </p>
           <div className="flex justify-center gap-2">
@@ -234,7 +263,7 @@ export default function Projects() {
                     ? "w-6 h-2 bg-primary"
                     : "w-2 h-2 bg-white/20 hover:bg-white/40"
                 }`}
-                aria-label={`Go to project ${i + 1}`}
+                aria-label={`Project ${i + 1}`}
               />
             ))}
           </div>
