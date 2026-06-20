@@ -68,16 +68,10 @@ export default function About() {
         >
           <h3 className="text-sm font-mono text-white/40 uppercase tracking-widest mb-5">Certifications</h3>
           <div className="flex flex-wrap gap-3">
-            <a
-              href="https://assets.nextleap.app/submissions/Data_analyst_SQL-d2c215e8-3937-4e21-aa9b-e701dd2ac2d0.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 bg-card border border-white/10 rounded-md text-sm text-white/70 hover:text-white hover:border-primary/50 transition-all group"
-            >
+            <div className="flex items-center gap-2 px-4 py-2 bg-card border border-white/10 rounded-md text-sm text-white/70">
               <Award className="w-4 h-4 text-primary shrink-0" />
               NextLeap Data Analyst Fellowship
-              <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
-            </a>
+            </div>
             <div className="flex items-center gap-2 px-4 py-2 bg-card border border-white/10 rounded-md text-sm text-white/70">
               <Award className="w-4 h-4 text-indigo-400 shrink-0" />
               IBM Data Science Professional Certificate
