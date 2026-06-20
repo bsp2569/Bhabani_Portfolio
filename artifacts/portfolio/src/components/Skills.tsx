@@ -5,13 +5,15 @@ export default function Skills() {
   return (
     <section id="skills" className="py-24 bg-card/30">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="mb-16"
         >
-          <h2 className="text-3xl font-bold font-mono text-white mb-2"><span className="text-primary">02.</span> Core Competencies</h2>
+          <h2 className="text-3xl font-bold font-mono text-white mb-2">
+            <span className="text-primary">02.</span> Core Competencies
+          </h2>
           <div className="w-full h-[1px] bg-white/10 mt-4 relative">
             <div className="absolute left-0 top-0 h-full w-24 bg-primary" />
           </div>
@@ -33,12 +35,16 @@ export default function Skills() {
               </h3>
               <div className="flex flex-wrap gap-2">
                 {group.skills.map(skill => (
-                  <span 
-                    key={skill}
-                    className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-white/80 font-mono"
+                  <a
+                    key={skill.name}
+                    href={skill.docs}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-testid={`skill-tag-${skill.name.toLowerCase().replace(/\s+/g, "-")}`}
+                    className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-white/80 font-mono hover:bg-primary/10 hover:border-primary/40 hover:text-white transition-all cursor-pointer"
                   >
-                    {skill}
-                  </span>
+                    {skill.name}
+                  </a>
                 ))}
               </div>
             </motion.div>
