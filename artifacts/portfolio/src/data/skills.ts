@@ -10,7 +10,7 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: "Core Competencies",
+    category: "Skills",
     skills: [
       { name: "Data Analysis", docs: "https://en.wikipedia.org/wiki/Data_analysis" },
       { name: "Statistical Modeling", docs: "https://en.wikipedia.org/wiki/Statistical_model" },
