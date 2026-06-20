@@ -16,7 +16,8 @@ export const projects = [
     approach: "K-Means clustering for campaign segmentation, Random Forest for conversion probability scoring, LangChain + FAISS RAG for natural language insight generation.",
     impact: "Enabled marketers to identify underperforming campaigns, reallocate budget to high-ROAS sources, and get AI-generated recommendations grounded in actual data.",
     github: "https://github.com/bsp2569",
-    liveDemo: "https://customer-acquisitiongenai-grdwwebntefqxdyhvbldek.streamlit.app"
+    liveDemo: "https://customer-acquisitiongenai-grdwwebntefqxdyhvbldek.streamlit.app",
+    nextleap: "https://nextleap.app/data-analyst-course/showcase/fsda0xz04ue0d6ks7x"
   },
   {
     id: "fraud-risk-scoring",
@@ -36,7 +37,8 @@ export const projects = [
     approach: "Ensemble approach: Random Forest for supervised fraud probability scoring, Isolation Forest for unsupervised anomaly flagging. Combined scores into a unified risk band.",
     impact: "Reduced manual review time by surfacing top-risk transactions automatically, with explainable risk features for investigator context.",
     github: "https://github.com/bsp2569",
-    liveDemo: "https://fraud-risk-scoring-pev9mcc2rx7yyzjfqbdj6p.streamlit.app"
+    liveDemo: "https://fraud-risk-scoring-pev9mcc2rx7yyzjfqbdj6p.streamlit.app",
+    nextleap: "https://nextleap.app/data-analyst-course/showcase/fsda0xz04ue0d6ks7x"
   },
   {
     id: "route-profitability",
@@ -55,7 +57,8 @@ export const projects = [
     approach: "Random Forest regression for demand forecasting, classification for health score labeling, unsupervised clustering for route segmentation.",
     impact: "Identified top 20% profitable routes, flagged routes with structural demand issues, and surfaced expansion opportunity matrix for decision makers.",
     github: "https://github.com/bsp2569",
-    liveDemo: "https://route-profitability-demand-forecasting-q4xvwrkdghfafmrhtkd4dy.streamlit.app"
+    liveDemo: "https://route-profitability-demand-forecasting-q4xvwrkdghfafmrhtkd4dy.streamlit.app",
+    nextleap: "https://nextleap.app/data-analyst-course/showcase/fsda0xz04ue0d6ks7x"
   },
   {
     id: "customer-segmentation",
@@ -74,7 +77,8 @@ export const projects = [
     approach: "K-Means clustering on normalized behavioral features, cohort analysis for retention curves, statistical significance testing on segment differences.",
     impact: "Enabled targeted acquisition campaigns for high-LTV segments and reduced spend on low-quality acquisition channels.",
     github: "https://github.com/bsp2569/Bumble_Analysis",
-    liveDemo: "#"
+    liveDemo: "#",
+    nextleap: "https://nextleap.app/data-analyst-course/showcase/fsda0xz04ue0d6ks7x"
   },
   {
     id: "amazon-brazil-insights",

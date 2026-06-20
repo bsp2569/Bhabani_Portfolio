@@ -1,7 +1,7 @@
 import { useParams, Link } from "wouter";
 import { motion } from "framer-motion";
 import { projects } from "@/data/projects";
-import { ArrowLeft, ExternalLink, Github, Database, Activity, GitCommit, Target, BarChart2 } from "lucide-react";
+import { ArrowLeft, ExternalLink, Github, Database, Activity, GitCommit, Target, BarChart2, BookOpen } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -20,7 +20,7 @@ export default function ProjectDetail() {
   return (
     <div className="min-h-screen bg-background pt-24 pb-12 flex flex-col">
       <Navbar />
-      
+
       <main className="flex-grow max-w-4xl mx-auto px-6 w-full">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -42,14 +42,38 @@ export default function ProjectDetail() {
               </span>
             ))}
           </div>
-          
-          <div className="flex gap-4">
-            <a href={project.github} className="flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 text-white rounded-md hover:bg-white/10 transition-colors text-sm font-medium">
-              <Github className="w-4 h-4" /> View Source
-            </a>
-            <a href={project.liveDemo} className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors text-sm font-medium">
-              <ExternalLink className="w-4 h-4" /> Live Demo
-            </a>
+
+          <div className="flex flex-wrap gap-3">
+            {project.github && project.github !== "#" && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 text-white rounded-md hover:bg-white/10 transition-colors text-sm font-medium"
+              >
+                <Github className="w-4 h-4" /> GitHub
+              </a>
+            )}
+            {project.liveDemo && project.liveDemo !== "#" && (
+              <a
+                href={project.liveDemo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors text-sm font-medium"
+              >
+                <ExternalLink className="w-4 h-4" /> Live Demo
+              </a>
+            )}
+            {project.nextleap && (
+              <a
+                href={project.nextleap}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-md hover:bg-cyan-500/20 transition-colors text-sm font-medium"
+              >
+                <BookOpen className="w-4 h-4" /> View on NextLeap
+              </a>
+            )}
           </div>
         </motion.div>
 
@@ -118,11 +142,50 @@ export default function ProjectDetail() {
               Business Impact
             </h2>
             <div className="bg-primary/10 border border-primary/20 p-6 rounded-lg">
-              <p className="text-primary-foreground dark:text-primary-100 font-medium leading-relaxed text-lg">
+              <p className="text-white font-medium leading-relaxed text-lg">
                 {project.impact}
               </p>
             </div>
           </motion.section>
+
+          {/* Bottom action row */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.6 }}
+            className="flex flex-wrap gap-3 pt-4 border-t border-white/5"
+          >
+            {project.github && project.github !== "#" && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 text-white rounded-md hover:bg-white/10 transition-colors text-sm font-medium"
+              >
+                <Github className="w-4 h-4" /> GitHub
+              </a>
+            )}
+            {project.liveDemo && project.liveDemo !== "#" && (
+              <a
+                href={project.liveDemo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors text-sm font-medium"
+              >
+                <ExternalLink className="w-4 h-4" /> Live Demo
+              </a>
+            )}
+            {project.nextleap && (
+              <a
+                href={project.nextleap}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-md hover:bg-cyan-500/20 transition-colors text-sm font-medium"
+              >
+                <BookOpen className="w-4 h-4" /> View on NextLeap
+              </a>
+            )}
+          </motion.div>
         </div>
       </main>
 
