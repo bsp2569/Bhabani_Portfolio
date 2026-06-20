@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Database, LineChart, BrainCircuit, Award } from "lucide-react";
-import profilePhoto from "@assets/IMG_9285_1781933121750.jpeg";
+import profilePhoto from "@assets/IMG_4095_1781933473100.jpeg";
 
 export default function About() {
   return (
