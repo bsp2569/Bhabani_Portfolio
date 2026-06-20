@@ -1,0 +1,42 @@
+Update the Project Carousel section to a horizontal circular rotating carousel.
+
+Requirement:
+The project cards should be arranged in a horizontal circular/oval path, like cards placed around an invisible horizontal ring. The carousel should rotate left and right so that one project card comes to the front-center, while the other cards move around the horizontal circle.
+
+Important:
+This should NOT be a vertical wheel.
+This should NOT be a simple horizontal slider.
+It should look like a 3D horizontal circular carousel.
+
+Design behavior:
+- Active card should be in the front-center.
+- Cards to the left and right should look like they are moving around a circular/oval path.
+- Side cards should be smaller, slightly faded, and slightly behind the active card.
+- Back cards can be hidden or very faded.
+- Rotation should clearly show a circular movement, not just sliding.
+- Use CSS transforms like translateX, translateZ, rotateY, scale, opacity, and z-index.
+- Add smooth transition when clicking next/previous.
+- Add left and right arrow buttons.
+- Optional: auto-rotate every few seconds.
+- Keep all existing project content, images, links, and theme.
+
+Implementation details:
+- Use React state for the active project index.
+- For each card, calculate its relative position from the active index.
+- Convert that relative position into a circular horizontal position.
+- Example logic:
+  - center card: translateX(0) translateZ(250px) scale(1)
+  - left/right cards: translateX(-260px / 260px) translateZ(80px) rotateY(25deg / -25deg) scale(0.85)
+  - far cards: translateX(-420px / 420px) translateZ(-120px) scale(0.65) opacity(0.3)
+- Carousel container should use:
+  perspective: 1200px;
+  transform-style: preserve-3d;
+- Cards should use:
+  position: absolute;
+  transition: transform 0.7s ease, opacity 0.7s ease;
+  backface-visibility: hidden;
+
+Expected result:
+The Project Carousel should look like a horizontal 3D circular carousel, where project cards rotate around an invisible horizontal oval/ring and the front card comes into focus smoothly.
+
+Do not remove or rewrite project data. Only update the carousel animation and layout.
